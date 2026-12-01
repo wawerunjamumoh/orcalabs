@@ -1,0 +1,111 @@
+<section class="stack-section" id="stack">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          THE TOOLKIT
+        </div>
+        <h2>
+          Right tools.<br />
+          <em>Real outcomes.</em>
+        </h2>
+      </div>
+      <p>
+        I choose technologies to fit the problem, then bring the details together into products
+        people enjoy using.
+      </p>
+    </div>
+
+    <div class="tech-grid">
+      @for (group of groups; track group.title; let i = $index) {
+        <article class="tech-card">
+          <div class="tech-icon">
+            @switch (group.icon) {
+              @case ('code') {
+                <svg
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              }
+              @case ('server') {
+                <svg
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
+                  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
+                  <line x1="6" x2="6.01" y1="6" y2="6" />
+                  <line x1="6" x2="6.01" y1="18" y2="18" />
+                </svg>
+              }
+              @case ('database') {
+                <svg
+                  width="21"
+                  height="21"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M3 5V19A9 3 0 0 0 21 19V5" />
+                  <path d="M3 12A9 3 0 0 0 21 12" />
+                </svg>
+              }
+            }
+          </div>
+
+          <div class="tech-card-title">
+            <h3>{{ group.title }}</h3>
+            <span>0{{ i + 1 }}</span>
+          </div>
+
+          <div class="tag-list">
+            @for (item of group.items; track item) {
+              <span class="tech-tag">{{ item }}</span>
+            }
+          </div>
+
+          <div class="tech-card-foot">
+            <span>Explore capability</span>
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
