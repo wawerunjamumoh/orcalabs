@@ -168,6 +168,8 @@ npm run build   # production build in dist/
 npm test        # unit tests
 ```
 
+Prefer containers? `docker compose --profile prod up -d --build` builds and serves the production bundle on `http://localhost:8080`. Every command — local, Docker dev, Docker prod — is listed in [developer.md](developer.md).
+
 **Live site:** [orcalabs-delta.vercel.app](https://orcalabs-delta.vercel.app)
 
 The contact form posts to a Google Apps Script web app that appends each submission to a spreadsheet and emails a notification. Setup and deployment notes live in [docs/contact-form-google-sheets.md](docs/contact-form-google-sheets.md).

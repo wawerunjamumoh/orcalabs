@@ -1,0 +1,17 @@
+node_modules
+dist
+.angular
+.git
+.gitignore
+.vscode
+.editorconfig
+.prettierrc
+**/*.spec.ts
+Dockerfile
+.dockerignore
+docker-compose.yml
+README.md
+docs
+google-apps-script
+npm-debug.log*
+.DS_Store
