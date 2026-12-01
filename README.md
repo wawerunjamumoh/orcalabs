@@ -10,6 +10,7 @@
 
 **Angular · NestJS · Django · PostgreSQL · Docker**
 
+<a href="https://orcalabs-delta.vercel.app"><img src="https://img.shields.io/badge/Live_site-orcalabs--delta.vercel.app-ffb30f?style=for-the-badge&logo=vercel&logoColor=0b3c5d" alt="Live site" /></a>
 <a href="mailto:iamwaweru@yahoo.com"><img src="https://img.shields.io/badge/Email-iamwaweru%40yahoo.com-0b3c5d?style=for-the-badge&logo=yahoo&logoColor=white" alt="Email" /></a>
 <a href="https://wa.me/254715546179?text=Hi%20Joseph%2C%20I%27d%20like%20to%20talk%20about%20a%20project."><img src="https://img.shields.io/badge/WhatsApp-%2B254%20715%20546%20179-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp" /></a>
 <a href="https://github.com/wawerunjamumoh"><img src="https://img.shields.io/badge/GitHub-wawerunjamumoh-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
@@ -166,6 +167,8 @@ npm run start   # local dev server at http://localhost:4200
 npm run build   # production build in dist/
 npm test        # unit tests
 ```
+
+**Live site:** [orcalabs-delta.vercel.app](https://orcalabs-delta.vercel.app)
 
 The contact form posts to a Google Apps Script web app that appends each submission to a spreadsheet and emails a notification. Setup and deployment notes live in [docs/contact-form-google-sheets.md](docs/contact-form-google-sheets.md).
 
