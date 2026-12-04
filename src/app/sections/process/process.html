@@ -1,0 +1,58 @@
+<section class="process-section section-wrap" id="process">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        HOW WE WORK
+      </div>
+      <h2>
+        From first call<br />
+        <em>to working software.</em>
+      </h2>
+    </div>
+    <p>
+      The same four steps on every project. You always know what is happening, what it costs and
+      what comes next.
+    </p>
+  </div>
+
+  <ol class="process-list">
+    @for (step of steps; track step.no) {
+      <li class="process-row">
+        <span class="process-no" aria-hidden="true">{{ step.no }}</span>
+
+        <div class="process-body">
+          <span class="process-when">{{ step.when }}</span>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.detail }}</p>
+        </div>
+
+        <div class="process-get">
+          <span class="process-get-label">YOU GET</span>
+          <span class="process-deliverable">{{ step.deliverable }}</span>
+        </div>
+      </li>
+    }
+  </ol>
+
+  <div class="process-outro">
+    <span>Most projects begin with a short call about the problem — not a sales pitch.</span>
+    <a href="#contact">
+      Discuss a project
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</section>

@@ -174,6 +174,9 @@ Prefer containers? `docker compose --profile prod up -d --build` builds and serv
 
 The contact form posts to a Google Apps Script web app that appends each submission to a spreadsheet and emails a notification. Setup and deployment notes live in [docs/contact-form-google-sheets.md](docs/contact-form-google-sheets.md).
 
+Visits are counted with Umami Cloud, cookieless and off by default until a
+website id is set — see [docs/analytics.md](docs/analytics.md).
+
 <br />
 
 ---

@@ -1,0 +1,83 @@
+<section class="services-section" id="services">
+  <div class="section-wrap">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          WHAT WE DO
+        </div>
+        <h2>
+          Practical help.<br />
+          <em>Start to finish.</em>
+        </h2>
+      </div>
+      <p>
+        Websites, business platforms and the plumbing behind them — scoped to what your business
+        actually needs, and built to keep serving you after launch. Prices shown are starting
+        points; the final quote follows the written scope.
+      </p>
+    </div>
+
+    <ol class="service-list">
+      @for (service of services; track service.no) {
+        <li class="service-row">
+          <span class="service-no" aria-hidden="true">{{ service.no }}</span>
+
+          <div class="service-body">
+            <h3>{{ service.title }}</h3>
+            <p>{{ service.description }}</p>
+          </div>
+
+          <div class="service-for">
+            <span class="service-for-label">BEST FOR</span>
+            <span class="service-client">{{ service.clients }}</span>
+            <span class="service-for-label service-price-label">FROM</span>
+            <span class="service-price">{{ service.fromPrice }}</span>
+          </div>
+
+          <a
+            class="service-arrow"
+            href="#contact"
+            [attr.aria-label]="'Enquire about ' + service.title"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </li>
+      }
+    </ol>
+
+    <div class="service-outro">
+      <span>Not sure which one fits? Tell us the problem and we’ll say which service it needs.</span>
+      <a href="#contact">
+        Discuss a project
+        <svg
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,32 @@
+<section class="privacy-section section-wrap" id="privacy">
+  <div class="privacy-head">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        YOUR DATA
+      </div>
+      <h2>
+        Privacy, in<br />
+        <em>plain language.</em>
+      </h2>
+    </div>
+    <p>
+      Short version: we keep what you send us to reply to you, and nothing more. The detail is
+      below, under Kenya’s Data Protection Act, 2019.
+    </p>
+  </div>
+
+  <div class="privacy-grid">
+    @for (item of items; track item.title) {
+      <article class="privacy-item">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.body }}</p>
+      </article>
+    }
+  </div>
+
+  <p class="privacy-meta">
+    Last updated 4 December 2026 · Questions or a deletion request:
+    <a [href]="'mailto:' + email">{{ email }}</a>
+  </p>
+</section>

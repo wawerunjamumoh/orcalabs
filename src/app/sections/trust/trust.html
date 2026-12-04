@@ -1,0 +1,38 @@
+<section class="trust-strip" aria-labelledby="trust-heading">
+  <div class="section-wrap">
+    <div class="trust-head">
+      <div>
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          WHY BUSINESSES WORK WITH US
+        </div>
+        <h2 id="trust-heading">Clear scope. <em>No surprises.</em></h2>
+      </div>
+      <span class="trust-note">How every OrcaLabs engagement runs.</span>
+    </div>
+
+    <div class="trust-grid">
+      @for (item of commitments; track item.title; let i = $index) {
+        <article class="trust-item">
+          <span class="trust-no" aria-hidden="true">0{{ i + 1 }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.detail }}</p>
+        </article>
+      }
+    </div>
+
+    @if (quotes.length) {
+      <div class="trust-quotes">
+        @for (item of quotes; track item.name) {
+          <figure class="trust-quote">
+            <blockquote>{{ item.quote }}</blockquote>
+            <figcaption>
+              {{ item.name }}
+              <span>{{ item.role }}</span>
+            </figcaption>
+          </figure>
+        }
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,66 @@
+<section class="faq-section section-wrap" id="faq">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        STRAIGHT ANSWERS
+      </div>
+      <h2>
+        Questions we get<br />
+        <em>before the call.</em>
+      </h2>
+    </div>
+    <p>
+      Price, timeline, ownership and what happens when things change — answered here so the first
+      call can be about your business, not our terms.
+    </p>
+  </div>
+
+  <div class="faq-list">
+    @for (item of faqs; track item.question; let i = $index) {
+      <details class="faq-item">
+        <summary>
+          <span class="faq-no" aria-hidden="true">0{{ i + 1 }}</span>
+          <span class="faq-question">{{ item.question }}</span>
+          <span class="faq-toggle" aria-hidden="true">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+          </span>
+        </summary>
+        <p class="faq-answer">{{ item.answer }}</p>
+      </details>
+    }
+  </div>
+
+  <div class="faq-outro">
+    <span>Still unsure whether your project fits?</span>
+    <a href="#contact">
+      Discuss a project
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</section>

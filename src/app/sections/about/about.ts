@@ -14,9 +14,9 @@ type TimelineItem = {
 export class About {
   protected readonly timeline: TimelineItem[] = [
     {
-      period: '2023 — Present',
-      role: 'Frontend Developer',
-      company: 'Dwait Insurance',
+      period: 'JUNE — SEPTEMBER 2026',
+      role: 'Frontend Developer Intern',
+      company: 'Dawit Insurance',
       detail:
         'Building clear, dependable digital experiences that make insurance services easier to access.',
     },

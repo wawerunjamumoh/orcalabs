@@ -2,14 +2,183 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>OrcaLabs — Digital products with purpose</title>
+    <title>OrcaLabs — Web and business software for Kenyan businesses</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="OrcaLabs Software — Joseph Waweru, independent full-stack developer building thoughtful digital products, platforms and practical AI integrations." />
-    <meta name="theme-color" content="#fbfaf7" />
+      content="OrcaLabs is a software studio in Nairobi, Kenya. We build business websites, web applications and the APIs behind them — scoped in writing, priced up front, shipped in weeks." />
+    <link rel="canonical" href="https://orcalabs-delta.vercel.app/" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101b20" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="OrcaLabs Software" />
+    <meta property="og:locale" content="en_KE" />
+    <meta
+      property="og:title"
+      content="OrcaLabs — Web and business software for Kenyan businesses" />
+    <meta
+      property="og:description"
+      content="Websites, business platforms and internal tools for small businesses and growing teams in Kenya. Written scope, fixed price, weekly demos." />
+    <meta property="og:url" content="https://orcalabs-delta.vercel.app/" />
+    <meta property="og:image" content="https://orcalabs-delta.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="OrcaLabs — websites and business systems for companies that need them to work" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="OrcaLabs — Web and business software for Kenyan businesses" />
+    <meta
+      name="twitter:description"
+      content="Websites, business platforms and internal tools for small businesses and growing teams in Kenya. Written scope, fixed price, weekly demos." />
+    <meta name="twitter:image" content="https://orcalabs-delta.vercel.app/og-image.png" />
+
     <link rel="icon" type="image/png" href="favicon.png" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "OrcaLabs Software",
+        "url": "https://orcalabs-delta.vercel.app/",
+        "image": "https://orcalabs-delta.vercel.app/og-image.png",
+        "description": "Software studio in Nairobi, Kenya, building business websites, web applications, backend APIs and ongoing website maintenance for small businesses, startups and growing teams.",
+        "email": "orcalabs@yahoo.com",
+        "founder": { "@type": "Person", "name": "Joseph Waweru" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Nairobi",
+          "addressCountry": "KE"
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Kenya" },
+          { "@type": "Place", "name": "East Africa" }
+        ],
+        "priceRange": "KES 15,000 - KES 150,000",
+        "sameAs": [
+          "https://github.com/wawerunjamumoh",
+          "https://www.linkedin.com/in/wawerunjamumo",
+          "https://www.tiktok.com/@orcalabs"
+        ],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "name": "Business websites",
+            "priceCurrency": "KES",
+            "price": "25000",
+            "description": "A credible company website with the pages customers actually look for."
+          },
+          {
+            "@type": "Offer",
+            "name": "Landing pages",
+            "priceCurrency": "KES",
+            "price": "15000",
+            "description": "A single focused page built around one offer or campaign."
+          },
+          {
+            "@type": "Offer",
+            "name": "Web application development",
+            "priceCurrency": "KES",
+            "price": "120000",
+            "description": "Custom business platforms and internal tools that replace spreadsheets and manual work."
+          },
+          {
+            "@type": "Offer",
+            "name": "Backend and API development",
+            "priceCurrency": "KES",
+            "price": "80000",
+            "description": "APIs, integrations and server-side foundations other products build on."
+          },
+          {
+            "@type": "Offer",
+            "name": "Website maintenance",
+            "priceCurrency": "KES",
+            "price": "5000",
+            "description": "Ongoing updates, fixes, speed and security work for an existing site, billed monthly."
+          }
+        ]
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much will my project cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The starting prices on this page are real floors, not teasers. Most work is fixed-price: after a short call you get a written scope with the final figure, deposit and milestone dates. No hourly surprises."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does a project take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A landing page takes 1–2 weeks, a business website 2–4 weeks, and a web application 6–12 weeks depending on scope. The dates are in the written scope before work starts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if requirements change mid-build?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The scope lists what is in and what is deliberately out. Small adjustments during the build are absorbed; anything that changes the size of the work gets a written variation with its own price before it is built."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I own the code, accounts and data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Code, hosting, domain, database and third-party accounts are handed over in your name at launch, with setup documentation. There is no lock-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I already have a website. Can you work with it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually, yes. If the existing stack is workable I improve it; if it is not, I will say so and quote a rebuild rather than bill you for patching something that will not hold."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The first 30 days of fixes are included. After that, optional monthly maintenance covers updates, backups, security and small changes, starting at KES 5,000 a month."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <script>
+      // Set the theme before first paint so returning dark-mode visitors don't
+      // see a flash of the light page.
+      (function () {
+        try {
+          var stored = localStorage.getItem('orcalabs-theme');
+          var dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (dark) {
+            document.documentElement.classList.add('dark-mode');
+          }
+        } catch (e) {
+          // Storage or matchMedia unavailable — fall back to the light theme.
+        }
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

@@ -7,7 +7,13 @@ third-party service is needed.
 ## 1. Create the spreadsheet
 
 Create (or open) a Google Sheet. The script will create a `Responses` tab with
-the headers `Timestamp | Name | Email | Message` on the first submission.
+the headers `Timestamp | Name | Email | Message | Service | Budget | Timeline`
+on the first submission.
+
+The three qualification columns were appended after `Message` so rows written
+by an older deployment stay readable. If the header row is still the old
+four-column one, the script rewrites the header row on the next submission
+without touching the data below it.
 
 ## 2. Add the script
 
@@ -58,6 +64,9 @@ deployments**, edit the deployment, choose **New version**, and deploy. Adding
 
 ## How it works
 
+- The form asks for name, email, the kind of work, a budget range, a timeline
+  and a message. The three selects are `required`, so every new row is at least
+  roughly qualified before it lands in the sheet.
 - The browser sends JSON with **no `Content-Type` header**, so the request is
   a plain `text/plain` "simple request". Apps Script web apps cannot answer the
   CORS preflight that `application/json` would trigger.

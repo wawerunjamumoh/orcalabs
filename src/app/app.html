@@ -1,7 +1,13 @@
-<div class="site-shell" [class.dark-mode]="darkMode()">
+<div class="site-shell">
   <header class="topbar">
     <a href="#home" class="brand" aria-label="OrcaLabs home">
-      <img src="/orcalabs-logo.jpg" alt="OrcaLabs Software" />
+      <img
+        src="/orcalabs-logo.webp"
+        alt="OrcaLabs Software"
+        width="348"
+        height="233"
+        fetchpriority="high"
+      />
     </a>
 
     <div class="header-actions">
@@ -97,7 +103,7 @@
         <a [href]="'#' + link.id" (click)="closeMenu()">{{ link.label }}</a>
       }
       <a href="#contact" class="nav-cta" (click)="closeMenu()">
-        Let’s talk
+        Discuss a project
         <svg
           width="15"
           height="15"
@@ -118,18 +124,23 @@
 
   <main>
     <app-hero />
+    <app-trust />
     <app-tech-stack />
+    <app-services />
     <app-projects />
+    <app-process />
+    <app-faq />
     <app-about />
     <app-contact />
+    <app-privacy />
   </main>
 
   <a
     class="whatsapp-fab"
-    href="https://wa.me/254715546179?text=Hi%20Joseph%2C%20I%27d%20like%20to%20talk%20about%20a%20project."
+    href="https://wa.me/254715546179?text=Hi%20OrcaLabs%2C%20I%27d%20like%20to%20discuss%20a%20project."
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Chat with Joseph on WhatsApp for urgent enquiries"
+    aria-label="Chat with OrcaLabs on WhatsApp"
   >
     <svg
       width="22"
@@ -147,9 +158,11 @@
 
   <footer class="footer section-wrap">
     <a href="#home" class="footer-brand">
-      <img src="/orcalabs-logo.jpg" alt="OrcaLabs Software" />
+      <span class="footer-name">OrcaLabs</span>
+      <span class="footer-sub">SOFTWARE</span>
     </a>
-    <span>Thoughtful software for a world in motion.</span>
+    <span>Practical software for growing businesses.</span>
+    <a class="back-top" href="#privacy">PRIVACY</a>
     <a class="back-top" href="#home">BACK TO TOP ↑</a>
     <small>© 2026 OrcaLabs Software</small>
   </footer>

@@ -20,6 +20,10 @@ describe('Contact', () => {
   function fillAndSubmit(el: HTMLElement): void {
     (el.querySelector('#name') as HTMLInputElement).value = 'Ada Lovelace';
     (el.querySelector('#email') as HTMLInputElement).value = 'ada@example.com';
+    (el.querySelector('#service') as HTMLSelectElement).value =
+      'Web application / internal tool';
+    (el.querySelector('#budget') as HTMLSelectElement).value = 'KES 75,000 – 150,000';
+    (el.querySelector('#timeline') as HTMLSelectElement).value = 'Within a month';
     (el.querySelector('#message') as HTMLTextAreaElement).value = 'Hello there';
 
     el.querySelector('form')!.dispatchEvent(
@@ -49,6 +53,9 @@ describe('Contact', () => {
       body: JSON.stringify({
         name: 'Ada Lovelace',
         email: 'ada@example.com',
+        service: 'Web application / internal tool',
+        budget: 'KES 75,000 – 150,000',
+        timeline: 'Within a month',
         message: 'Hello there',
       }),
     });
