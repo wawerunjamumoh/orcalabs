@@ -11,15 +11,19 @@
       </h2>
     </div>
     <p>
-      Representative builds — the kind of problems we take on and how we approach them. Full case
-      studies are on the way.
+      Representative builds — the kind of problems we take on and how we approach them. One is live
+      in production today.
     </p>
   </div>
 
   <div class="projects-grid">
     @for (project of projects; track project.no) {
       <article class="project-card">
-        <a class="project-image" href="#contact" [style.backgroundColor]="project.color">
+        <a
+          class="project-image"
+          [href]="project.caseStudy || '#contact'"
+          [style.backgroundColor]="project.color"
+        >
           <img [src]="project.image" [alt]="project.title + ' project preview'" loading="lazy" />
           <span class="image-index">PROJECT {{ project.no }}</span>
           <span class="image-arrow">
@@ -55,8 +59,8 @@
 
         <div class="project-links">
           @if (project.caseStudy) {
-            <a [href]="project.caseStudy">
-              Read the case study
+            <a [href]="project.caseStudy" target="_blank" rel="noopener">
+              Visit the live site
               <svg
                 width="14"
                 height="14"

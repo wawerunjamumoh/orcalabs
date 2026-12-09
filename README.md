@@ -106,7 +106,7 @@ What I bring to a team:
 
 <table>
 <tr>
-<td width="33%" valign="top">
+<td width="50%" valign="top">
 
 ### 01 · Everyday Goods
 
@@ -117,26 +117,15 @@ A streamlined shopping experience built for fast checkout, clear product storyte
 `React` `NestJS` `Redis`
 
 </td>
-<td width="33%" valign="top">
+<td width="50%" valign="top">
 
-### 02 · Haven Homes
+### 02 · Neo Kazi Services
 
-**Property · Listings**
+**Property · Marketplace** ([live](https://neokazi-frontend.vercel.app))
 
-A property discovery platform connecting people with places that feel like home — rich listings, simple search.
+A verified property marketplace with neighbourhood and budget search, plus an agent portal for managing listings.
 
-`Angular` `Django` `PostgreSQL`
-
-</td>
-<td width="33%" valign="top">
-
-### 03 · Civic Compass
-
-**Civic tech · Education**
-
-An approachable learning space that helps communities understand civic life and take part with confidence.
-
-`React` `NestJS` `Docker`
+`Angular` `TypeScript` `REST APIs`
 
 </td>
 </tr>

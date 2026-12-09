@@ -869,7 +869,7 @@ h2 em {
   margin-bottom: 38px;
 }
 .projects-grid {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 22px;
   display: grid;
 }
@@ -1890,9 +1890,6 @@ h2 em {
   .projects-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .project-card:last-child {
-    grid-column: span 2;
-  }
   .project-image {
     height: 220px;
   }
@@ -2018,9 +2015,6 @@ h2 em {
   .projects-grid {
     grid-template-columns: 1fr;
     gap: 16px;
-  }
-  .project-card:last-child {
-    grid-column: auto;
   }
   .project-image {
     height: 210px;

@@ -34,25 +34,15 @@ export class Projects {
     },
     {
       no: '02',
-      title: 'Haven Homes',
-      sector: 'Property · Listing platform',
+      title: 'Neo Kazi Services',
+      sector: 'Property · Marketplace platform',
       summary:
-        'Agents were answering the same questions by phone all day. We built a searchable listing platform that puts the details buyers actually ask about in front of them.',
-      tags: ['Angular', 'Django', 'PostgreSQL'],
+        'Buyers and renters were chasing listings through word of mouth. We built a verified property marketplace with neighbourhood and budget search, an agent portal for managing listings, and transparent pricing — now live.',
+      tags: ['Angular', 'TypeScript', 'REST APIs'],
       image:
         'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=85',
       color: '#f2eee5',
-    },
-    {
-      no: '03',
-      title: 'Civic Compass',
-      sector: 'Civic tech · Education',
-      summary:
-        'Useful civic information was locked inside long documents. We turned it into an accessible learning space with clear, structured lessons communities can work through.',
-      tags: ['React', 'NestJS', 'Docker'],
-      image:
-        'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1100&q=85',
-      color: '#e7eef3',
+      caseStudy: 'https://neokazi-frontend.vercel.app',
     },
   ];
 }
