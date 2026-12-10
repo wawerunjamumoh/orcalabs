@@ -1,84 +1,88 @@
-<section class="projects-section section-wrap" id="projects">
+<section class="projects-section section-wrap" id="projects" aria-labelledby="projects-heading">
   <div class="section-heading project-heading">
     <div>
       <div class="eyebrow">
         <span class="eyebrow-dot"></span>
         SELECTED WORK
       </div>
-      <h2>
-        Challenges<br />
-        <em>made useful.</em>
+      <h2 id="projects-heading">
+        Problems solved.<br />
+        <em>Systems delivered.</em>
       </h2>
     </div>
     <p>
-      Representative builds — the kind of problems we take on and how we approach them. One is live
-      in production today.
+      Two builds, written up the way we actually work: the problem first, the decisions next, then
+      the software. Status labels are deliberate — a prototype is called a prototype.
     </p>
   </div>
 
   <div class="projects-grid">
     @for (project of projects; track project.no) {
       <article class="project-card">
-        <a
-          class="project-image"
-          [href]="project.caseStudy || '#contact'"
-          [style.backgroundColor]="project.color"
-        >
-          <img [src]="project.image" [alt]="project.title + ' project preview'" loading="lazy" />
-          <span class="image-index">PROJECT {{ project.no }}</span>
-          <span class="image-arrow">
-            <svg
-              width="19"
-              height="19"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M7 7h10v10" />
-              <path d="M7 17 17 7" />
-            </svg>
-          </span>
-        </a>
-
-        <div class="project-meta">
-          <span>{{ project.sector }}</span>
-          <span>{{ project.no }}</span>
-        </div>
-        <h3>{{ project.title }}</h3>
-        <p>{{ project.summary }}</p>
-
-        <div class="project-tags">
-          @for (tag of project.tags; track tag) {
-            <span>{{ tag }}</span>
-          }
+        <div class="case-plate">
+          <div class="case-plate-top">
+            <span class="case-label">CASE STUDY {{ project.no }}</span>
+            <span class="case-status" [class.case-status--live]="project.status === 'Live'">
+              {{ project.status }}
+            </span>
+          </div>
+          <h3 class="case-name">{{ project.name }}</h3>
+          <span class="case-sector">{{ project.sector }}</span>
         </div>
 
-        <div class="project-links">
-          @if (project.caseStudy) {
-            <a [href]="project.caseStudy" target="_blank" rel="noopener">
-              Visit the live site
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 7h10v10" />
-                <path d="M7 17 17 7" />
-              </svg>
-            </a>
-          } @else {
+        <div class="case-body">
+          <div class="case-block">
+            <span class="case-block-label">THE PROBLEM</span>
+            <p>{{ project.problem }}</p>
+          </div>
+
+          <div class="case-block">
+            <span class="case-block-label">WHO IT’S FOR</span>
+            <p>{{ project.users }}</p>
+          </div>
+
+          <div class="case-block">
+            <span class="case-block-label">WHAT WE BUILT</span>
+            <ul class="case-features">
+              @for (feature of project.features; track feature) {
+                <li>{{ feature }}</li>
+              }
+            </ul>
+          </div>
+
+          <div class="case-block">
+            <span class="case-block-label">TECHNOLOGY</span>
+            <div class="project-tags">
+              @for (tag of project.tech; track tag) {
+                <span>{{ tag }}</span>
+              }
+            </div>
+          </div>
+
+          <p class="case-status-note">{{ project.statusNote }}</p>
+
+          <div class="project-links">
+            @if (project.link) {
+              <a [href]="project.link" target="_blank" rel="noopener" (click)="trackDemo()">
+                {{ project.linkLabel || 'Open the project' }}
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            }
             <a href="#contact">
-              Discuss a project
+              Discuss a similar project
               <svg
                 width="14"
                 height="14"
@@ -94,16 +98,19 @@
                 <path d="M7 17 17 7" />
               </svg>
             </a>
-          }
+          </div>
         </div>
       </article>
     }
   </div>
 
   <div class="project-outro">
-    <span>Have something in mind?</span>
+    <span>
+      Your project could be the next one here. We publish a case study only when there is real work
+      behind it.
+    </span>
     <a href="#contact">
-      Discuss a project
+      Discuss Your Project
       <svg
         width="17"
         height="17"

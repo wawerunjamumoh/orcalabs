@@ -13,7 +13,7 @@ export class Privacy {
   protected readonly items: PrivacyItem[] = [
     {
       title: 'What we collect',
-      body: 'From the contact form: your name, email address, what you need, your budget range, your timeline and your message. Nothing else is required. Separately, we count visits with a cookieless analytics tool, so we see pages and referrers — never a profile of you.',
+      body: 'From the contact form: your name, email address, the type of solution you need and your message. Your organisation, phone number and budget range are optional and only stored if you provide them. Separately, we count visits with a cookieless analytics tool, so we see pages and referrers — never a profile of you.',
     },
     {
       title: 'Why we collect it',

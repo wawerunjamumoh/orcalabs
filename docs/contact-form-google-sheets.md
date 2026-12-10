@@ -7,13 +7,15 @@ third-party service is needed.
 ## 1. Create the spreadsheet
 
 Create (or open) a Google Sheet. The script will create a `Responses` tab with
-the headers `Timestamp | Name | Email | Message | Service | Budget | Timeline`
+the headers
+`Timestamp | Name | Email | Message | Service | Budget | Timeline | Organisation | Phone`
 on the first submission.
 
-The three qualification columns were appended after `Message` so rows written
-by an older deployment stay readable. If the header row is still the old
-four-column one, the script rewrites the header row on the next submission
-without touching the data below it.
+New columns are always appended at the end so rows written by an older
+deployment stay readable. `Service` now holds the type of solution chosen in
+the form, `Timeline` is retained for older rows and left empty on new ones, and
+`Organisation` and `Phone` are optional. The script extends the header row in
+place on the next submission without touching the data below it.
 
 ## 2. Add the script
 
@@ -64,9 +66,14 @@ deployments**, edit the deployment, choose **New version**, and deploy. Adding
 
 ## How it works
 
-- The form asks for name, email, the kind of work, a budget range, a timeline
-  and a message. The three selects are `required`, so every new row is at least
-  roughly qualified before it lands in the sheet.
+- The form asks for a full name, an email address, the type of solution and a
+  message. Organisation, phone and budget are optional, so the form stays short
+  for a first enquiry. The solution select is required.
+- Client-side validation runs before the request is sent; inline messages
+  identify the field that needs attention.
+- A hidden `website` field is a honeypot. If it is filled, the browser reports
+  success and nothing is sent; `Code.gs` also discards any submission where the
+  field is non-empty, in case a bot posts to the endpoint directly.
 - The browser sends JSON with **no `Content-Type` header**, so the request is
   a plain `text/plain` "simple request". Apps Script web apps cannot answer the
   CORS preflight that `application/json` would trigger.

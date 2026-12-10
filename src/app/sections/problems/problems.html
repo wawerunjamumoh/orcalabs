@@ -1,0 +1,81 @@
+<section class="problems-section section-wrap" id="problems" aria-labelledby="problems-heading">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        THE PROBLEM
+      </div>
+      <h2 id="problems-heading">
+        Good businesses shouldn’t<br />
+        <em>be held back by bad systems.</em>
+      </h2>
+    </div>
+    <p>
+      Most projects we take on start the same way: something that used to run on paper, chat and
+      spreadsheets has quietly become the bottleneck.
+    </p>
+  </div>
+
+  <div class="problem-grid">
+    @for (problem of problems; track problem.no) {
+      <article class="problem-item">
+        <span class="problem-no" aria-hidden="true">{{ problem.no }}</span>
+        <h3>{{ problem.title }}</h3>
+        <p>{{ problem.detail }}</p>
+        <span class="problem-instead">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+          {{ problem.instead }}
+        </span>
+      </article>
+    }
+  </div>
+
+  <div class="audience-strip">
+    <div class="audience-copy">
+      <span class="audience-label">WHO WE WORK WITH</span>
+      <p>
+        We build for the organisations doing the work, not for a particular industry. If your team
+        is spending its week on admin instead of customers, that is usually the sign.
+      </p>
+    </div>
+    <ul class="audience-list">
+      @for (audience of audiences; track audience) {
+        <li>{{ audience }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="problem-outro">
+    <span>Recognise one of these? The first conversation is usually short.</span>
+    <a href="#services">
+      See how we help
+      <svg
+        width="17"
+        height="17"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</section>

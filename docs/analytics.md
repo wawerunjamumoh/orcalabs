@@ -37,8 +37,15 @@ never injected, and `Analytics.track()` is a no-op.
 ## What is tracked
 
 - Pageviews, automatically (`data-domains` keeps localhost and preview URLs out).
+- `inquiry-start` — the hero CTA was clicked, or the visitor first focused a
+  contact form field. Counted at most once per component.
 - `contact-submit` — the form posted successfully.
 - `contact-error` — the post failed and the visitor was shown the fallback.
+- `whatsapp-click` — a WhatsApp link (floating button or footer) was opened.
+- `email-click` — an email link was opened.
+- `project-demo-open` — a live project link was opened.
+
+No personal data is attached to any event — only the event name.
 
 Add more with `inject(Analytics).track('name')` in a component.
 

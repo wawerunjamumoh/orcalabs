@@ -1,4 +1,4 @@
-<section class="services-section" id="services">
+<section class="services-section" id="services" aria-labelledby="services-heading">
   <div class="section-wrap">
     <div class="section-heading">
       <div>
@@ -6,15 +6,15 @@
           <span class="eyebrow-dot"></span>
           WHAT WE DO
         </div>
-        <h2>
-          Practical help.<br />
-          <em>Start to finish.</em>
+        <h2 id="services-heading">
+          Practical software<br />
+          <em>for real business needs.</em>
         </h2>
       </div>
       <p>
-        Websites, business platforms and the plumbing behind them — scoped to what your business
-        actually needs, and built to keep serving you after launch. Prices shown are starting
-        points; the final quote follows the written scope.
+        Four kinds of work, all of it scoped to what your business actually needs and built to keep
+        serving you after launch. Prices shown are starting points; the final quote follows the
+        written scope.
       </p>
     </div>
 
@@ -26,6 +26,11 @@
           <div class="service-body">
             <h3>{{ service.title }}</h3>
             <p>{{ service.description }}</p>
+            <ul class="service-tags" aria-label="Includes">
+              @for (item of service.includes; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
           </div>
 
           <div class="service-for">
@@ -38,7 +43,7 @@
           <a
             class="service-arrow"
             href="#contact"
-            [attr.aria-label]="'Enquire about ' + service.title"
+            [attr.aria-label]="'Discuss a ' + service.title.toLowerCase() + ' project'"
           >
             <svg
               width="16"
@@ -60,9 +65,11 @@
     </ol>
 
     <div class="service-outro">
-      <span>Not sure which one fits? Tell us the problem and we’ll say which service it needs.</span>
+      <span
+        >Not sure which one fits? Tell us the problem and we’ll say which service it needs.</span
+      >
       <a href="#contact">
-        Discuss a project
+        Discuss Your Project
         <svg
           width="17"
           height="17"

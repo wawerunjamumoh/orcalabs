@@ -1,15 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Analytics } from '../../core/analytics';
 
 type Project = {
   no: string;
-  title: string;
+  name: string;
   sector: string;
-  summary: string;
-  tags: string[];
-  image: string;
-  color: string;
-  /** Real case-study URL. When present the card links to it. */
-  caseStudy?: string;
+  /** Deliberately explicit: prototype work is never presented as commercial delivery. */
+  status: 'Live' | 'Prototype';
+  problem: string;
+  users: string;
+  features: string[];
+  tech: string[];
+  statusNote: string;
+  link?: string;
+  linkLabel?: string;
 };
 
 @Component({
@@ -17,32 +21,52 @@ type Project = {
   templateUrl: './projects.html',
 })
 export class Projects {
-  // Placeholder builds: replace these entries with real client work. Each card
-  // takes a sector, a short problem-and-outcome summary, and an optional
-  // `caseStudy` link once the write-up exists.
+  private readonly analytics = inject(Analytics);
+
+  protected trackDemo(): void {
+    this.analytics.track('project-demo-open');
+  }
+
+  // Two case studies rather than a wall of cards. Keep status labels honest —
+  // no customer names, screenshots or results are claimed beyond what exists.
   protected readonly projects: Project[] = [
     {
       no: '01',
-      title: 'Everyday Goods',
-      sector: 'Retail · E-commerce platform',
-      summary:
-        'A catalogue scattered across spreadsheets and DMs, with no way to sell online. We built a storefront around fast checkout and clear product storytelling, with room to grow.',
-      tags: ['React', 'NestJS', 'Redis'],
-      image:
-        'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1100&q=85',
-      color: '#eaf2f3',
+      name: 'Neo Kazi Services',
+      sector: 'Property · Marketplace platform',
+      status: 'Live',
+      problem:
+        'Buyers and renters were finding property through word of mouth and screenshots on chat. Listings were inconsistent, prices were unclear, and agents had no single place to keep them current.',
+      users:
+        'Renters and buyers searching by neighbourhood and budget; agents and property managers publishing listings.',
+      features: [
+        'Verified listings with neighbourhood and budget search',
+        'Agent portal for creating and updating listings',
+        'Transparent pricing on every property',
+        'Responsive front end backed by REST APIs',
+      ],
+      tech: ['Angular', 'TypeScript', 'REST APIs'],
+      statusNote: 'Commercially deployed and reachable at the link below.',
+      link: 'https://neokazi-frontend.vercel.app',
+      linkLabel: 'Visit the live site',
     },
     {
       no: '02',
-      title: 'Neo Kazi Services',
-      sector: 'Property · Marketplace platform',
-      summary:
-        'Buyers and renters were chasing listings through word of mouth. We built a verified property marketplace with neighbourhood and budget search, an agent portal for managing listings, and transparent pricing — now live.',
-      tags: ['Angular', 'TypeScript', 'REST APIs'],
-      image:
-        'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1100&q=85',
-      color: '#f2eee5',
-      caseStudy: 'https://neokazi-frontend.vercel.app',
+      name: 'Everyday Goods',
+      sector: 'Retail · Online storefront',
+      status: 'Prototype',
+      problem:
+        'A small retail catalogue lived in spreadsheets and direct messages, so there was no reliable way to sell online or keep stock counts honest.',
+      users: 'The shop owner managing products and orders; customers buying from a phone.',
+      features: [
+        'Product catalogue with clear spec and pricing pages',
+        'Cart and fast checkout written for mobile connections',
+        'Lightweight admin for products, stock and orders',
+        'Caching on repeated catalogue reads',
+      ],
+      tech: ['React', 'NestJS', 'Redis'],
+      statusNote:
+        'Prototype built to test the approach. Not a commercial deployment, and no client is claimed.',
     },
   ];
 }

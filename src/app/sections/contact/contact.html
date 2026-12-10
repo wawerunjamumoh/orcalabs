@@ -1,11 +1,11 @@
-<section class="contact-section section-wrap" id="contact">
+<section class="contact-section section-wrap" id="contact" aria-labelledby="contact-heading">
   <div class="contact-panel">
     <div class="contact-copy">
       <div class="eyebrow">
         <span class="eyebrow-dot"></span>
         START A PROJECT
       </div>
-      <h2>
+      <h2 id="contact-heading">
         Let’s build<br />
         <em>something useful.</em>
       </h2>
@@ -14,8 +14,8 @@
         built? Tell us about it — we reply within one business day.
       </p>
 
-      <a class="email-link" href="mailto:orcalabs@yahoo.com">
-        orcalabs@yahoo.com
+      <a class="email-link" [href]="'mailto:' + email" (click)="trackEmail()">
+        {{ email }}
         <svg
           width="17"
           height="17"
@@ -31,6 +31,22 @@
           <path d="M7 17 17 7" />
         </svg>
       </a>
+
+      <div class="contact-quick-links">
+        <a
+          [href]="whatsappHref"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="trackWhatsapp()"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.66-1.6-.9-2.18-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.51.07-.78.37-.27.3-1.02.99-1.02 2.42s1.04 2.8 1.19 3c.15.2 2.05 3.14 4.98 4.4.7.3 1.24.48 1.66.61.7.23 1.34.2 1.84.12.56-.08 1.75-.71 2-1.4.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.56-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.25 8.24a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.19-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24"
+            />
+          </svg>
+          WhatsApp
+        </a>
+      </div>
 
       <div class="social-links">
         <a
@@ -95,7 +111,7 @@
       </div>
     </div>
 
-    <form class="contact-form" (submit)="onSubmit($event)">
+    <form class="contact-form" (submit)="onSubmit($event)" (focusin)="onFormStart()" novalidate>
       <div class="form-top">
         <span>START A CONVERSATION</span>
         <svg
@@ -114,35 +130,90 @@
         </svg>
       </div>
 
-      <label for="name">Your name</label>
-      <input id="name" name="name" placeholder="Joseph Waweru" required />
+      <label for="name">Full name</label>
+      <input
+        id="name"
+        name="name"
+        autocomplete="name"
+        maxlength="120"
+        placeholder="Joseph Waweru"
+        required
+        [attr.aria-invalid]="fieldError('name') ? 'true' : null"
+        [attr.aria-describedby]="fieldError('name') ? 'name-error' : null"
+      />
+      @if (fieldError('name')) {
+        <p class="field-error" id="name-error">{{ fieldError('name') }}</p>
+      }
 
-      <label for="email">Email address</label>
-      <input id="email" name="email" type="email" placeholder="you@example.com" required />
-
-      <label for="service">What do you need?</label>
-      <select id="service" name="service" required>
-        <option value="" disabled selected>Choose one</option>
-        @for (option of services; track option) {
-          <option [value]="option">{{ option }}</option>
-        }
-      </select>
+      <label for="organisation">Business or organisation <span>(optional)</span></label>
+      <input
+        id="organisation"
+        name="organisation"
+        autocomplete="organization"
+        maxlength="160"
+        placeholder="Company, school or group"
+      />
 
       <div class="form-row">
         <div>
-          <label for="budget">Budget range</label>
-          <select id="budget" name="budget" required>
+          <label for="email">Email address</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="200"
+            placeholder="you@example.com"
+            required
+            [attr.aria-invalid]="fieldError('email') ? 'true' : null"
+            [attr.aria-describedby]="fieldError('email') ? 'email-error' : null"
+          />
+          @if (fieldError('email')) {
+            <p class="field-error" id="email-error">{{ fieldError('email') }}</p>
+          }
+        </div>
+        <div>
+          <label for="phone">Phone <span>(optional)</span></label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            autocomplete="tel"
+            maxlength="20"
+            placeholder="+254 7xx xxx xxx"
+            [attr.aria-invalid]="fieldError('phone') ? 'true' : null"
+            [attr.aria-describedby]="fieldError('phone') ? 'phone-error' : null"
+          />
+          @if (fieldError('phone')) {
+            <p class="field-error" id="phone-error">{{ fieldError('phone') }}</p>
+          }
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div>
+          <label for="solution">Type of solution</label>
+          <select
+            id="solution"
+            name="solution"
+            required
+            [attr.aria-invalid]="fieldError('solution') ? 'true' : null"
+            [attr.aria-describedby]="fieldError('solution') ? 'solution-error' : null"
+          >
             <option value="" disabled selected>Choose one</option>
-            @for (option of budgets; track option) {
+            @for (option of solutions; track option) {
               <option [value]="option">{{ option }}</option>
             }
           </select>
+          @if (fieldError('solution')) {
+            <p class="field-error" id="solution-error">{{ fieldError('solution') }}</p>
+          }
         </div>
         <div>
-          <label for="timeline">Timeline</label>
-          <select id="timeline" name="timeline" required>
-            <option value="" disabled selected>Choose one</option>
-            @for (option of timelines; track option) {
+          <label for="budget">Estimated budget <span>(optional)</span></label>
+          <select id="budget" name="budget">
+            <option value="" selected>Not sure yet</option>
+            @for (option of budgets; track option) {
               <option [value]="option">{{ option }}</option>
             }
           </select>
@@ -154,16 +225,28 @@
         id="message"
         name="message"
         rows="4"
+        maxlength="5000"
         placeholder="Tell us what isn’t working, anything already in place, and what a good outcome looks like..."
         required
+        [attr.aria-invalid]="fieldError('message') ? 'true' : null"
+        [attr.aria-describedby]="fieldError('message') ? 'message-error' : null"
       ></textarea>
+      @if (fieldError('message')) {
+        <p class="field-error" id="message-error">{{ fieldError('message') }}</p>
+      }
+
+      <!-- Honeypot: off-screen for people, irresistible to simple bots. -->
+      <div class="form-honeypot" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
 
       <button
         type="submit"
         class="button button-primary form-submit"
         [disabled]="state() === 'sending'"
       >
-        {{ state() === 'sending' ? 'Sending…' : 'Discuss a project' }}
+        {{ state() === 'sending' ? 'Sending…' : 'Discuss Your Project' }}
         <svg
           width="17"
           height="17"
@@ -192,13 +275,13 @@
             Sending your message…
           }
           @case ('success') {
-            Message saved — thanks for reaching out. We’ll reply within one business day.
+            Message received — thanks for reaching out. We’ll reply within one business day.
           }
           @case ('error') {
             {{ errorMessage() }}
-            <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer">
-              Message us on WhatsApp instead
-            </a>
+            <a [href]="whatsappHref" target="_blank" rel="noopener noreferrer"
+              >Message us on WhatsApp instead</a
+            >
           }
           @default {
             No pressure — just a useful conversation. We use your details only to reply —

@@ -4,8 +4,9 @@ type Service = {
   no: string;
   title: string;
   description: string;
+  includes: string[];
   clients: string;
-  /** Published starting price. A floor, not a quote — the written scope sets the final figure. */
+  /** Published starting price, or a per-project note. A floor, not a quote. */
   fromPrice: string;
 };
 
@@ -14,48 +15,56 @@ type Service = {
   templateUrl: './services.html',
 })
 export class Services {
-  // TODO: confirm these five starting prices before launch. They are provisional
-  // KES figures. Mirrored in the JSON-LD offers in src/index.html and in the
-  // maintenance answer in src/app/sections/faq/faq.ts — update all three together.
+  // TODO: confirm the three published starting prices before launch. They are
+  // provisional KES figures. Mirrored in the JSON-LD offers in src/index.html
+  // and in the maintenance answer in src/app/sections/faq/faq.ts — update all
+  // three together. Automation has no published floor, so it reads as quoted.
   protected readonly services: Service[] = [
     {
       no: '01',
       title: 'Business websites',
       description:
-        'A credible home on the web for your company, with the pages customers actually look for — what you do, who you serve, and how to reach you.',
-      clients: 'SMEs, shops, professional firms',
+        'A credible home on the web — corporate sites, landing pages and redesigns — built around the questions customers actually ask. The point is not to have a website: it is to turn visitors into enquiries you can follow up.',
+      includes: ['Corporate sites', 'Landing pages', 'Redesigns', 'Website maintenance'],
+      clients: 'SMEs, service firms, institutions',
       fromPrice: 'KES 25,000',
     },
     {
       no: '02',
-      title: 'Landing pages',
+      title: 'Custom business systems',
       description:
-        'A single focused page built around one offer or campaign, shaped so visitors understand the value quickly and get in touch.',
-      clients: 'Startups, marketers, campaigns',
-      fromPrice: 'KES 15,000',
-    },
-    {
-      no: '03',
-      title: 'Web application development',
-      description:
-        'Custom business platforms and internal tools that replace spreadsheets, paper trails and manual busywork — designed around the way your team already works.',
+        'Daily operations in one place instead of five spreadsheets: customers, stock, bookings, invoicing and admin, shaped around the way your team already works. You end up with one record of the truth and a clearer view of the business.',
+      includes: [
+        'Management systems',
+        'Customer records',
+        'Inventory',
+        'Admin platforms',
+        'APIs & integrations',
+      ],
       clients: 'Teams running on manual processes',
       fromPrice: 'KES 120,000',
     },
     {
-      no: '04',
-      title: 'Backend & API development',
+      no: '03',
+      title: 'Business process automation',
       description:
-        'APIs, integrations and server-side foundations other products can build on, documented clearly and built to keep working under load.',
-      clients: 'Software companies, product teams',
-      fromPrice: 'KES 80,000',
+        'The repetitive work — re-typing data, chasing approvals, rebuilding the same weekly report — handled by software that does it the same way every time. We connect the tools you already use before suggesting you replace anything.',
+      includes: [
+        'Workflow automation',
+        'Data processing',
+        'System integrations',
+        'Report automation',
+      ],
+      clients: 'Operations and admin teams',
+      fromPrice: 'Quoted per project',
     },
     {
-      no: '05',
-      title: 'Website maintenance',
+      no: '04',
+      title: 'Software support & maintenance',
       description:
-        'Ongoing care for a site you already have — updates, fixes, speed and security — so it keeps serving your business long after launch.',
-      clients: 'Businesses with an existing site',
+        'Care for software that is already running: bugs fixed, pages made faster, small features added and someone to call when something breaks. Useful whether we built the system or inherited it.',
+      includes: ['Bug fixes', 'Performance work', 'Feature additions', 'Technical support'],
+      clients: 'Businesses with live systems',
       fromPrice: 'KES 5,000 / month',
     },
   ];
